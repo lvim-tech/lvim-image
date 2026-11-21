@@ -145,11 +145,19 @@ end
 --- Placeholder path: transmit the image AND create its virtual placement in one command (`show_virtual` —
 --- the two-step transmit+place does NOT render), then fill the buffer with the placeholder grid and colour
 --- every cell with `fg = image id` so the terminal knows which image these cells belong to.
-function Placement:render_placeholder()
+---@param force? boolean  send the image again even though the terminal already has it at this size
+function Placement:render_placeholder(force)
     if not (api.nvim_buf_is_valid(self.buf) and api.nvim_win_is_valid(self.win)) then
         return
     end
-    self.img:show_virtual(self.cols, self.rows, self.zindex)
+    -- The terminal keeps the image: sending it again (the transmit + virtual placement command) makes it redraw —
+    -- the picture blinks. A panel that rewrites its lines (leaving the input, the next keystroke) only needs its
+    -- grid of cells back; the image is sent again only when it is new, was deleted, or its size changed.
+    local key = ("%s|%d|%d|%s"):format(tostring(self.img.id), self.cols, self.rows, tostring(self.zindex))
+    if force or not (self.img.sent and self._virtual_key == key) then
+        self.img:show_virtual(self.cols, self.rows, self.zindex)
+        self._virtual_key = key
+    end
     self.img.sent = true
 
     -- When centring (the full-window image-file viewer), pad the grid with blank rows above and a run of
