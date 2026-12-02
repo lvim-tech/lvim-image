@@ -22,15 +22,22 @@ function M.check()
     else
         h.error("Neovim >= 0.12 required")
     end
-    if has("lvim-utils.utils") then
+    local ok_utils = has("lvim-utils.utils")
+    if ok_utils then
         h.ok("lvim-utils (base) is available")
     else
         h.error("lvim-utils not found — lvim-image requires it (utils / colors / cursor)")
     end
-    if has("lvim-ui.surface") then
+    local ok_ui = has("lvim-ui.surface")
+    if ok_ui then
         h.ok("lvim-ui is available (the floating viewer builds on it)")
     else
         h.error("lvim-ui not found — the :LvimImage viewer requires it")
+    end
+
+    -- The report below runs the plugin, which requires both.
+    if not (ok_utils and ok_ui) then
+        return
     end
 
     local image = require("lvim-image")

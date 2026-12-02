@@ -83,9 +83,8 @@ local function render_image(buf, win, src)
     pcall(function()
         vim.wo[win].signcolumn = "no"
     end)
-    pcall(function()
-        require("lvim-utils.cursor").mark_hide_buffer(buf, true)
-    end)
+    local cursor = require("lvim-utils.cursor")
+    pcall(cursor.mark_hide_buffer, buf, true)
 
     ---@type lvim-image.Placement|nil
     local pl

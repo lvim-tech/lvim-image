@@ -57,6 +57,9 @@ fine for the static viewer, not for scrolling. sixel needs `img2sixel`
 lvim-installer (recommended): >vim
     :LvimInstaller plugins
 <
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+
 Native (vim.pack): >lua
     vim.pack.add({
         { src = "https://github.com/lvim-tech/lvim-utils" },
