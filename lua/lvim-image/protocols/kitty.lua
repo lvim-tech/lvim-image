@@ -47,7 +47,8 @@ end
 --- data (or nil). `q=2` is forced unless the caller set it, to suppress terminal responses.
 ---@param keys table<string, any>
 ---@param payload? string
-local function cmd(keys, payload)
+---@return string
+local function encode(keys, payload)
     if keys.q == nil then
         keys.q = 2
     end
@@ -59,8 +60,13 @@ local function cmd(keys, payload)
     if payload then
         msg = msg .. ";" .. payload
     end
-    msg = msg .. "\27\\"
-    terminal.write(msg)
+    return msg .. "\27\\"
+end
+
+---@param keys table<string, any>
+---@param payload? string
+local function cmd(keys, payload)
+    terminal.write(encode(keys, payload))
 end
 
 -- ── transmit ────────────────────────────────────────────────────────────────
@@ -87,6 +93,9 @@ local function transmit_data(id, bytes, fmt, w, h, extra)
     local n = #data
     local i = 1
     local first = true
+    -- All chunks go out in ONE write: kitty forbids other output between the chunks of one image, and a
+    -- separate writer (nvim's own redraw, OSC 66 text sizing) landing between them leaks base64 as text.
+    local out = {}
     while i <= n do
         local chunk = data:sub(i, i + CHUNK - 1)
         i = i + CHUNK
@@ -99,13 +108,14 @@ local function transmit_data(id, bytes, fmt, w, h, extra)
             for k, v in pairs(extra or {}) do
                 keys[k] = v
             end
-            cmd(keys, chunk)
+            out[#out + 1] = encode(keys, chunk)
             live[id] = true
             first = false
         else
-            cmd({ m = more }, chunk)
+            out[#out + 1] = encode({ m = more }, chunk)
         end
     end
+    terminal.write(table.concat(out))
 end
 
 --- Send an image's pixels/file to the terminal. `img` carries `{ id, kind, path|rgba, w, h }` where kind is
