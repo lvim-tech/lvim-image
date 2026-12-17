@@ -17,10 +17,10 @@ function M.check()
     local h = vim.health
     h.start("lvim-image")
 
-    if vim.fn.has("nvim-0.12") == 1 then
-        h.ok("Neovim >= 0.12")
+    if vim.fn.has("nvim-0.13") == 1 then
+        h.ok("Neovim >= 0.13")
     else
-        h.error("Neovim >= 0.12 required")
+        h.error("Neovim >= 0.13 required")
     end
     local ok_utils = has("lvim-utils.utils")
     if ok_utils then

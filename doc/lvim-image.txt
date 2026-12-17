@@ -28,7 +28,7 @@ ImageMagick-CLI fallback) — no PNG copies written to disk. It ships:
 ==============================================================================
 2. REQUIREMENTS                                          *lvim-image-requirements*
 
-- Neovim >= 0.12.x
+- Neovim >= 0.13.x
 - lvim-utils (base)
 - lvim-ui (the floating viewer builds on its surface toolkit)
 - a terminal with a graphics protocol (kitty / iTerm2 / sixel / ueberzugpp)

@@ -13,7 +13,7 @@ written to disk. It ships:
 
 ## Requirements
 
-Requires **Neovim >= 0.12.x**, [lvim-utils](https://github.com/lvim-tech/lvim-utils) (base) and
+Requires **Neovim >= 0.13.x**, [lvim-utils](https://github.com/lvim-tech/lvim-utils) (base) and
 [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the floating viewer builds on its surface toolkit). A terminal
 with a graphics protocol (kitty / iTerm2 / sixel / ueberzugpp). For non-PNG formats, **libvips** (optionally
 `gs` / `rsvg-convert` for PDF / SVG), or **ImageMagick** (`magick`/`convert`) as the `decode.fallback`. Run
